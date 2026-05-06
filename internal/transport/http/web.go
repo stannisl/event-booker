@@ -231,7 +231,6 @@ eventsBox.addEventListener('submit', async function (event) {
 });
 
 loadEvents();
-setInterval(loadEvents, 5000);
 </script>
 </body>
 </html>`

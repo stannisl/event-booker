@@ -10,20 +10,21 @@ services:
       - "5432:5432"
     volumes:
       - event_booker_pgdata:/var/lib/postgresql/data
+      - ./migrations/001_init.up.sql:/docker-entrypoint-initdb.d/001_init.up.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U event_booker -d event_booker"]
       interval: 5s
       timeout: 3s
       retries: 10
-
-  adminer:
-    image: adminer:4
-    container_name: event-booker-adminer
-    ports:
-      - "8081:8080"
-    depends_on:
-      postgres:
-        condition: service_healthy
+#
+#  adminer:
+#    image: adminer:4
+#    container_name: event-booker-adminer
+#    ports:
+#      - "8081:8080"
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
 
 volumes:
   event_booker_pgdata:

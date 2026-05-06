@@ -34,7 +34,7 @@ type eventResponse struct {
 	FreeSeats         int               `json:"free_seats"`
 	PendingBookings   int               `json:"pending_bookings"`
 	ConfirmedBookings int               `json:"confirmed_bookings"`
-	Bookings          []bookingResponse `json:"bookings,omitempty"`
+	Bookings          []bookingResponse `json:"bookings"`
 }
 
 type bookingResponse struct {

@@ -14,23 +14,16 @@
 1. Поднять PostgreSQL:
 
 ```bash
-docker compose up -d postgres
+docker compose up -d
 ```
-
-2. Применить миграцию:
-
-```bash
-psql "postgres://event_booker:event_booker@localhost:5432/event_booker?sslmode=disable" -f migrations/001_init.up.sql
-```
-
-3. Создать `.env` из примера и запустить сервис:
+2. Создать `.env` из примера и запустить сервис:
 
 ```bash
 cp .env.example .env
 go run ./cmd/event-booker
 ```
 
-4. Открыть страницы:
+3. Открыть страницы:
 
 - пользовательская: http://localhost:8080/
 - администраторская: http://localhost:8080/admin
